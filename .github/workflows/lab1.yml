@@ -1,0 +1,12 @@
+name: first-worklow
+run-name: "${{github.actor}}'s lab1 workflow"
+on: 
+   push:
+      branches: [ "main" ]
+   workflow_dispatch:
+jobs:
+   echo:
+      runs-on: ubuntu-latest
+      steps:
+         - name: echo
+           run: echo "hello world"
