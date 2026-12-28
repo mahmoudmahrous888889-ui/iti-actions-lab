@@ -4,7 +4,9 @@ jobs:
   setup-python:
     runs-on: ubuntu-latest
     steps:
-      - name: setup-payhon
+      - name: setup-python
         uses: actions/setup-python@v5
-      - name: check-if -python exist
-        run: python -v
+        with:
+          python-version: '3.12'
+      - name: check-if-python-exists
+        run: python --version
