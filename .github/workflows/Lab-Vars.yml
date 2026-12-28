@@ -24,5 +24,11 @@ jobs:
           CONFIG_JSON: ${{ inputs.config_json }}
         run: |
           echo "$CONFIG_JSON" | jq .
+      - name: validate output
+        if: ${{ fromJson(inputs.config_json).env == 'staging' }}
+        run: echo "statging env"
+        
+      
+        
           
           
