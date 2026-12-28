@@ -1,0 +1,11 @@
+name: test-var
+on: workflow_dispatch
+jobs:
+  test-env-var:
+    runs-on: ubuntu-latest
+    environment: test
+    steps:
+      - name: print-name-of-var
+        run: |
+          echo " the Name of Var is : ${{vars.NAME}} "
+          
