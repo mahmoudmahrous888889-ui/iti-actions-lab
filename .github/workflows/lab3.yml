@@ -1,0 +1,10 @@
+name: setup-python
+on: workflow_dispatch
+jobs:
+  setup-python:
+    runs-on: ubuntu-latest
+    steps:
+      - name: setup-payhon
+        uses: actions/setup-python@v5
+      - name: check-if -python exist
+        run: python -v
