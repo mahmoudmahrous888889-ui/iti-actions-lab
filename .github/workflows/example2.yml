@@ -12,5 +12,5 @@ jobs:
       - name: print-trigger-type
         run: echo " the type of trigger is ${{github.event_name}}"
       - name: check the trigger type 
-        run: if [ "${{github.event_name}} = "push" ] ; then echo "Code was Pushed" elif [ "${{github.event_name}}" = "workflow_dispatch" ]; echo "Manual Execution" else echo "running on a schedule" fi 
+        run: if [ "${{github.event_name}}" = "push" ] ; then echo "Code was Pushed"; elif [ "${{github.event_name}}" = "workflow_dispatch" ]; then echo "Manual Execution"; else echo "running on a schedule"; fi 
      
