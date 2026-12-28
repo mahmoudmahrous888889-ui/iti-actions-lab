@@ -1,11 +1,28 @@
-name: test-var
-on: workflow_dispatch
+name: JSON Input Lab
+
+on:
+  workflow_dispatch:
+    inputs:
+      config_json:
+        description: 'JSON object with key/value pairs'
+        required: true
+        type: string
+        default: '{"env": "staging", "replicas": 3, "debug": false}'
+
 jobs:
-  test-env-var:
+  parse-json:
     runs-on: ubuntu-latest
-    environment: test
     steps:
-      - name: print-name-of-var
+      - name: Read specific keys via fromJson
         run: |
-          echo " the Name of Var is : ${{vars.NAME}} "
+          echo "ENV=${{ fromJson(inputs.config_json).env }}"
+          echo "REPLICAS=${{ fromJson(inputs.config_json).replicas }}"
+          echo "DEBUG=${{ fromJson(inputs.config_json).debug }}"
+
+      - name: Pass parsed JSON to bash / jq
+        env:
+          CONFIG_JSON: ${{ inputs.config_json }}
+        run: |
+          echo "$CONFIG_JSON" | jq .
+          
           
