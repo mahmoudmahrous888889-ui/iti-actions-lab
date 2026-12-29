@@ -1,0 +1,75 @@
+name: Caching-Artifict
+on: 
+  workflow_dispatch:
+    inputs:
+      cache-value:
+        type: boolean
+        default: true
+        description: do you want to use cache
+      java-version:
+        type: choice
+        options:
+          - 21
+          - 18
+          - 19
+        default: '21'
+        description: choice version of java
+jobs:
+  test-lint:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: /java-app
+    steps:
+         - name: checkout-code
+           uses: actions/checkout@v4
+         - name: set-up-sdk
+           uses: actions/setup-java@v4
+           with:
+             distribution: temurin
+             java-version: ${{inputs.java-version}}
+         - name: caching the dependencies
+           id: cache
+           if: inputs.cache-value != 'true'
+           uses: actions/cache@v4
+           with:
+             path: ~/.m2/repository
+             key: maven-${{ hashFiles('**/pom.xml') }}
+         - name: install dependencies
+           if: steps.cache.outputs.cache-hit != 'true'
+           run: mvn -B dependency:go-offline
+         - name: run lint
+           run: mvn -B checkstyle:check
+         - name: run tests
+           run: mvn -B test
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: /java-app
+    needs: test-lint
+    steps:
+      - name: checkout-code
+        uses: actions/checkout@v4
+      - name: setup sdk
+        uses: actions/setup-java@v4
+        with:
+           distribution: temurin
+           java-version: ${{inputs.java-version}}
+      - name: using-cache-from-step1
+        uses: actions/cache@v4
+        with:
+          path:  ~/.m2/repository
+          key: maven-${{ hashFiles('**/pom.xml') }}
+      - name: build-java-app
+        run: mvn -B -DskipTests package
+      - name: upload-build-artificat
+        uses: actions/upload-artifact@v4
+        with:
+          name: maven-${{github.sha}}
+          path: target/*.jar
+          
+           
+          
+           
+           
